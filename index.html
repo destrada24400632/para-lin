@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para ti, Lin ✦</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --wine: #6B1A2A;
+      --wine-light: #8B2A3A;
+      --wine-dark: #4A0F1C;
+      --royal: #1A2A6B;
+      --silver: #C0C8D8;
+      --silver-light: #E8ECF4;
+      --black: #0D0D0D;
+      --white: #FAF9F7;
+      --cream: #F4F0E8;
+      --text-muted: #888;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── PARTICLES ── */
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: var(--silver);
+      border-radius: 50%;
+      opacity: 0;
+      animation: float-up linear infinite;
+    }
+
+    @keyframes float-up {
+      0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.6;
+      }
+
+      90% {
+        opacity: 0.3;
+      }
+
+      100% {
+        transform: translateY(-10vh) scale(1);
+        opacity: 0;
+      }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      background: linear-gradient(to bottom, rgba(13, 13, 13, 0.95), transparent);
+    }
+
+    nav a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--silver);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--white);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      z-index: 1;
+    }
+
+    .hero-line {
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--wine), transparent);
+      margin: 0 auto 2rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--silver);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 14vw, 6rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-name span {
+      color: var(--wine-light);
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 4vw, 1.5rem);
+      font-style: italic;
+      color: var(--silver);
+      margin-bottom: 2rem;
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.5rem auto;
+      width: 200px;
+    }
+
+    .hero-divider span {
+      flex: 1;
+      height: 0.5px;
+      background: var(--wine);
+    }
+
+    .hero-divider i {
+      font-size: 10px;
+      color: var(--wine-light);
+      letter-spacing: 0.1em;
+    }
+
+    .hero-date {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      width: 0.5px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--text-muted), transparent);
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 0.4;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 5rem 1.5rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--wine-light);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 8vw, 3rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-body {
+      font-size: 14px;
+      line-height: 1.9;
+      color: var(--silver);
+      margin-bottom: 2rem;
+    }
+
+    /* ── MEDIA GRID ── */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 2rem 0;
+    }
+
+    .media-item {
+      position: relative;
+      aspect-ratio: 1;
+      background: #1a1a1a;
+      border: 0.5px solid #2a2a2a;
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease, border-color 0.3s;
+    }
+
+    .media-item:hover {
+      transform: scale(1.02);
+      border-color: var(--wine);
+    }
+
+    .media-item.wide {
+      grid-column: span 2;
+      aspect-ratio: 16/9;
+    }
+
+    .media-item img,
+    .media-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #111;
+      color: #333;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 1rem;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+      position: relative;
+    }
+
+    .placeholder:hover {
+      background: #1a1a1a;
+      color: var(--silver);
+    }
+
+    .placeholder .ph-icon {
+      font-size: 24px;
+      color: #2a2a2a;
+      transition: color 0.3s;
+    }
+
+    .placeholder:hover .ph-icon {
+      color: var(--wine);
+    }
+
+    .placeholder input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .placeholder .ph-label {
+      font-size: 9px;
+      color: #2a2a2a;
+      transition: color 0.3s;
+      pointer-events: none;
+    }
+
+    .placeholder:hover .ph-label {
+      color: #555;
+    }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-divider span {
+      flex: 1;
+      height: 0.5px;
+      background: #222;
+    }
+
+    .section-divider .diamond {
+      width: 6px;
+      height: 6px;
+      background: var(--wine);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* ── TIMELINE DOT ── */
+    .timeline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(107, 26, 42, 0.15);
+      border: 0.5px solid rgba(107, 26, 42, 0.4);
+      border-radius: 2px;
+      padding: 0.5rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .timeline-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--wine-light);
+      flex-shrink: 0;
+    }
+
+    .timeline-badge span {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--wine-light);
+    }
+
+    /* ── QUOTE ── */
+    .quote-block {
+      border-left: 2px solid var(--wine);
+      padding: 1rem 1.5rem;
+      margin: 2rem 0;
+      background: rgba(107, 26, 42, 0.05);
+    }
+
+    .quote-block p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--silver-light);
+      line-height: 1.7;
+    }
+
+    /* ── RING REVEAL ── */
+    .ring-moment {
+      text-align: center;
+      padding: 3rem 0;
+    }
+
+    .ring-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+      animation: ring-pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes ring-pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+
+      50% {
+        transform: scale(1.1);
+        opacity: 1;
+      }
+    }
+
+    .ring-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-style: italic;
+      color: var(--wine-light);
+    }
+
+    /* ── ANNIVERSARY COUNTER ── */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 2rem 0;
+    }
+
+    .counter-card {
+      background: #111;
+      border: 0.5px solid #1e1e1e;
+      border-radius: 4px;
+      padding: 1.25rem 1rem;
+      text-align: center;
+    }
+
+    .counter-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .counter-label {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ── ABOUT HER ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 2rem 0;
+    }
+
+    .about-pill {
+      background: #111;
+      border: 0.5px solid #1e1e1e;
+      border-radius: 2px;
+      padding: 0.75rem 1rem;
+      font-size: 12px;
+      color: var(--silver);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .about-pill .dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--wine-light);
+      flex-shrink: 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 4rem 1.5rem 3rem;
+      border-top: 0.5px solid #1a1a1a;
+    }
+
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--wine-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-sub {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* ── LIGHTBOX ── */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    #lightbox.active {
+      display: flex;
+    }
+
+    #lightbox img,
+    #lightbox video {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 4px;
+      object-fit: contain;
+    }
+
+    #lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      color: var(--silver);
+      font-size: 1.5rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    /* ── REVEAL ANIMATION ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 400px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        gap: 1rem;
+      }
+
+      nav a {
+        font-size: 9px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <audio id="bgMusic" loop>
+    <source src="FotosVideos/Musica/musicaromantica.mp3" type="audio/mpeg">
+  </audio>
+
+  <div id="particles"></div>
+
+  <nav>
+    <a href="#amigos">Amigos</a>
+    <a href="#pedida">Pedida</a>
+    <a href="#aniversario">Aniversario</a>
+  </nav>
+
+  <!-- HERO -->
+  <div id="hero">
+    <div class="hero-line"></div>
+    <p class="hero-eyebrow">Para ti, siempre</p>
+    <h1 class="hero-name">Metztli <span>Aileen</span></h1>
+    <p class="hero-sub">Oropeza Dueñas</p>
+    <div class="hero-divider">
+      <span></span>
+      <i>✦</i>
+      <span></span>
+    </div>
+    <p class="hero-date">Un año de nosotros</p>
+  </div>
+
+  <!-- SOBRE ELLA -->
+  <div class="section-divider reveal"><span></span>
+    <div class="diamond"></div><span></span>
+  </div>
+
+  <section class="reveal">
+    <p class="section-eyebrow">Quién eres</p>
+    <h2 class="section-title">Lin, el amor de mi vida</h2>
+    <p class="section-body">
+      Llegaste a mi vida para hacerme muy feliz, para sentirme completo y para ser mejor.
+      Puedo decir que eres mi persona favorita en este mundo por...
+    </p>
+    <div class="about-grid">
+      <div class="about-pill"><span class="dot"></span> Tu amor y cariño.</div>
+      <div class="about-pill"><span class="dot"></span> Tu forma de ser.</div>
+      <div class="about-pill"><span class="dot"></span> Tu apoyo.</div>
+      <div class="about-pill"><span class="dot"></span> Tu alegría.</div>
+      <div class="about-pill"><span class="dot"></span> Tu compañía.</div>
+      <div class="about-pill"><span class="dot"></span> Y por muchas cosas más.</div>
+    </div>
+  </section>
+
+  <!-- AMIGOS -->
+  <div class="section-divider reveal"><span></span>
+    <div class="diamond"></div><span></span>
+  </div>
+
+  <section id="amigos" class="reveal">
+    <div class="timeline-badge">
+      <div class="dot"></div><span>El principio</span>
+    </div>
+    <p class="section-eyebrow">Capítulo I</p>
+    <h2 class="section-title">Cuando éramos mejores amigos</h2>
+    <p class="section-body">
+      Antes de ser lo que somos, fuimos algo que ya era especial. Siempre fue algo muy diferente. Nos la pasábamos de lo
+      mejor, no parábamos de reír, nos apoyábamos, compartíamos todo y nos entendíamos; cosas que seguimos haciendo,
+      pero antes como mejores amigos.
+
+      Y fue ahí donde entendí algo que se me quedó muy marcado en esta frase:
+    </p>
+
+    <div class="quote-block">
+      <p>"Nunca iba a encontrar a alguien mejor que tú."</p>
+    </div>
+
+    <div class="media-grid">
+      <div class="media-item">
+        <img src="FotosVideos/Amigos/amigos1.jpg" alt="">
+      </div>
+
+      <div class="media-item">
+        <img src="FotosVideos/Amigos/amigos2.jpg" alt="">
+      </div>
+
+      <div class="media-item wide">
+        <video controls>
+          <source src="FotosVideos/Amigos/videoamigos.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="media-item">
+        <img src="FotosVideos/Amigos/amigos3.jpg" alt="">
+      </div>
+
+      <div class="media-item">
+        <img src="FotosVideos/Amigos/amigos4.jpg" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- PEDIDA -->
+  <div class="section-divider reveal"><span></span>
+    <div class="diamond"></div><span></span>
+  </div>
+
+  <section id="pedida" class="reveal">
+    <div class="timeline-badge">
+      <div class="dot"></div><span>21 · Junio · 2025</span>
+    </div>
+    <p class="section-eyebrow">Capítulo II</p>
+    <h2 class="section-title">La pedida</h2>
+    <p class="section-body">
+      El 21 de junio de 2025 se convirtió en una fecha que no voy a olvidar jamás.
+      Ese día te pregunté si querías ser mi novia.
+      Desde ese momento empezó algo que no cambiaría por nada.
+    </p>
+
+    <div class="ring-moment">
+      <span class="ring-icon">❤️</span>
+      <p class="ring-date">21 de Junio, 2025</p>
+    </div>
+
+    <div class="media-grid">
+      <div class="media-item wide">
+        <img src="FotosVideos/Pedida/pedida1.jpg" alt="">
+      </div>
+
+      <div class="media-item">
+        <img src="FotosVideos/Pedida/pedida2.jpg" alt="">
+      </div>
+
+      <div class="media-item">
+        <video controls>
+          <source src="FotosVideos/Pedida/videopedida.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="media-item wide">
+        <img src="FotosVideos/Pedida/pedida3.jpg" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- ANIVERSARIO -->
+  <div class="section-divider reveal"><span></span>
+    <div class="diamond"></div><span></span>
+  </div>
+
+  <section id="aniversario" class="reveal">
+    <div class="timeline-badge">
+      <div class="dot"></div><span>Un año juntos</span>
+    </div>
+    <p class="section-eyebrow">Capítulo III</p>
+    <h2 class="section-title">Nuestro primer año</h2>
+    <p class="section-body">
+      Un año de risas, de amor, de abrazos, de tantos sentimientos pero sobre todo un año
+      de crecer juntos. Un año que se fue rápido pero que está lleno de todo lo que importa.
+      Gracias por elegirme cada día como yo te eligo a tí, Lin.
+    </p>
+
+    <div class="counter-grid">
+      <div class="counter-card">
+        <div class="counter-number" id="cnt-days">—</div>
+        <div class="counter-label">Días juntos</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-number" id="cnt-weeks">—</div>
+        <div class="counter-label">Semanas</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-number" id="cnt-hours">—</div>
+        <div class="counter-label">Horas</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-number" id="cnt-months">—</div>
+        <div class="counter-label">Meses</div>
+      </div>
+    </div>
+
+    <div class="media-grid">
+      <div class="media-item">
+        <img src="FotosVideos/Novios/novios1.jpg" alt="">
+      </div>
+
+      <div class="media-item">
+        <img src="FotosVideos/Novios/novios2.jpg" alt="">
+      </div>
+
+      <div class="media-item wide">
+        <video controls>
+          <source src="FotosVideos/Novios/videonovios.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="media-item">
+        <img src="FotosVideos/Novios/novios3.jpg" alt="">
+      </div>
+
+      <div class="media-item">
+        <img src="FotosVideos/Novios/novios4.jpg" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="reveal">
+    <div class="hero-divider" style="margin: 0 auto 2rem;">
+      <span></span>
+      <i style="font-size:10px;color:var(--wine-light)">✦</i>
+      <span></span>
+    </div>
+    <p class="footer-name">Aileen</p>
+    <p class="footer-sub" style="margin-bottom:0.5rem">Con todo mi amor · Año uno</p>
+    <p style="font-size:10px;color:#333;margin-top:1rem">Feliz aniversario, Lin ♡</p>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox">
+    <button id="lightbox-close" onclick="closeLightbox()">✕</button>
+    <div id="lightbox-content"></div>
+  </div>
+
+  <script>
+    /* Particles */
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 40; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDuration = (8 + Math.random() * 15) + 's';
+      p.style.animationDelay = (Math.random() * 15) + 's';
+      p.style.width = p.style.height = (1 + Math.random() * 2) + 'px';
+      p.style.opacity = Math.random() * 0.5;
+      container.appendChild(p);
+    }
+
+    /* Counter */
+    function updateCounter() {
+      const start = new Date('2025-06-21T00:00:00');
+      const now = new Date();
+      const diff = now - start;
+      const days = Math.floor(diff / 86400000);
+      const weeks = Math.floor(days / 7);
+      const hours = Math.floor(diff / 3600000);
+      const months = Math.floor(days / 30.44);
+      document.getElementById('cnt-days').textContent = days.toLocaleString();
+      document.getElementById('cnt-weeks').textContent = weeks;
+      document.getElementById('cnt-hours').textContent = hours.toLocaleString();
+      document.getElementById('cnt-months').textContent = months;
+    }
+    updateCounter();
+    setInterval(updateCounter, 60000);
+
+    /* Reveal on scroll */
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => observer.observe(r));
+
+    /* Media upload */
+    function triggerUpload(el) {
+      el.querySelector('input[type="file"]').click();
+    }
+
+    function loadMedia(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const parent = input.closest('.media-item');
+      const placeholder = input.closest('.placeholder');
+      const isVideo = file.type.startsWith('video');
+      let el;
+      if (isVideo) {
+        el = document.createElement('video');
+        el.src = url;
+        el.controls = true;
+        el.autoplay = false;
+        el.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;cursor:pointer;';
+      } else {
+        el = document.createElement('img');
+        el.src = url;
+        el.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;cursor:pointer;';
+        el.onclick = () => openLightbox(url, false);
+      }
+      placeholder.replaceWith(el);
+    }
+
+    /* Lightbox */
+    function openLightbox(src, isVideo) {
+      const box = document.getElementById('lightbox');
+      const content = document.getElementById('lightbox-content');
+      content.innerHTML = '';
+      let el;
+      if (isVideo) {
+        el = document.createElement('video');
+        el.src = src;
+        el.controls = true;
+        el.autoplay = true;
+      } else {
+        el = document.createElement('img');
+        el.src = src;
+      }
+      content.appendChild(el);
+      box.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.getElementById('lightbox-content').innerHTML = '';
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('lightbox').addEventListener('click', function (e) {
+      if (e.target === this) closeLightbox();
+    });
+
+    document.addEventListener('click', function iniciarMusica() {
+      const music = document.getElementById('bgMusic');
+      music.volume = 0.25;
+      music.play();
+    }, { once: true });
+  </script>
+</body>
+
+</html>
